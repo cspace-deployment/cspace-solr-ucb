@@ -1,0 +1,16 @@
+== ok
+DATE
+DATE
+exit 0
+objectcsid	idnumber	title
+csid-001	obj-01	Title  with a line break
+csid-002	obj-02	Title B
+== timeout
+DATE
+BAM view extract for bampfa failed: psql exited 1; nothing mailed to bampfa's contact
+DATE
+exit 1
+== mail
+mail -A bampfa_collectionitems_vw.tab.gz -r cspace-support@lists.berkeley.edu -s bampfa_collectionitems_vw.csv.gz -- bampfa-contact@example.edu
+mail -r cspace-support@lists.berkeley.edu -s PROBLEM bampfa BAM view extract failed (psql exit 1) -- support@example.edu
+ERROR:  canceling statement due to statement timeout

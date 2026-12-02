@@ -57,7 +57,9 @@ restricted objects) is sensitive.
   collector-name parsing, etc.). These need extracting into scripts first.
 - `pahma/osteology_analyzer.py` and `botgarden/gbif/parseAndInsertGBIFparts.py`
   (the latter needs `names.pickle`).
-- SQL, `psql` extraction and the Solr POST itself.
+- SQL, `psql` extraction and the Solr POST itself. (`bampfa-collectionitems_vw`
+  runs `bampfa/bampfa_collectionitems_vw.sh` with a stand-in for `psql`, to check
+  what it mails when the query succeeds and when it fails.)
 
 ### Known quirks captured by the expected output
 
