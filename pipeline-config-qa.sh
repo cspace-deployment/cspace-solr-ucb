@@ -36,7 +36,7 @@ export SUPPORT_CONTACT="lkv@berkeley.edu"
 # SERENA_CONTACT: the addresses mailed when a Serena step fails (the ETL team); SUPPORT_CONTACT when empty.
 # Museum contacts are never mailed about the Serena step.
 # QA: Serena QA (stage 2), connected to PAHMA QA. Only museums with a token file take part.
-export SERENA_BASE_URL="https://serena-qa.rtl-berkeley-cspace.net"
+export SERENA_BASE_URL="https://mediaserver-qa.cspace.berkeley.edu"
 export SERENA_CONTACT=""
 export SERENA_TOKEN_DIR="${HOME}/.serena"
 
