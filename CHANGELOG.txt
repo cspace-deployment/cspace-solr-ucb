@@ -3,17 +3,22 @@ CHANGELOG for cspace-solr-ucb
 OK, it is not a *real* change log, but a list of changes resulting from git log
 sometimes with some human annotation after the fact.
 
-This is version 7.1.0-rc2
-Tue Nov 24 11:28:54 PST 2026
+This is version 7.1.0-rc3
+Fri Dec 18 14:49:34 PST 2026
 
-Since 7.1.0-rc1
-- pipeline-config-prod.sh: SERENA_BASE_URL is now Serena production
-  (https://mediaserver.cspace.berkeley.edu). Serena stays off in production
-  after this deploy: the step skips until PAHMA's token file is installed.
-  Install the token only once that address answers (DNS is still pending);
-  a token installed earlier makes the step fail each night and mail
-  SERENA_CONTACT. Solr's refresh is not affected either way.
-- utilities/README.md: how to install the Serena token file.
+Since 7.1.0-rc2
+- BAMPFA: the BAM-view step (bampfa_collectionitems_vw.sh) is on again in
+  oj.bampfa.sh (CSW-1033, issue #30). rc2 had it off, so production has
+  mailed no BAMPFA extract since rc2 was deployed there on November 30, 2026.
+  The rewritten view is live in QA and production.
+- BAMPFA: if the view's query fails, the script mails the error to
+  SUPPORT_CONTACT and stops; it no longer mails an empty extract to the
+  museum.
+- BAMPFA: bampfa_collectionitems_vw.sql is removed; the view's SQL is now
+  kept in cspace-utils-ucb (CSW-1033).
+- pipeline-config-qa.sh: SERENA_BASE_URL is now Serena QA's campus name
+  (https://mediaserver-qa.cspace.berkeley.edu). Don't redeploy rc2 or
+  earlier in QA: that brings the old name back, and the Serena step fails.
 
 PAHMA, for Serena, the new ImageServer (CSW-1027)
 - PAHMA's public and internal cores gain one field, blobmedia_ss: one
@@ -30,8 +35,9 @@ PAHMA, for Serena, the new ImageServer (CSW-1027)
   SERENA_CONTACT (SUPPORT_CONTACT when empty), never the museum's contact.
   It sends a User-Agent, which Serena's firewall requires.
 - pipeline-config-*.sh gain SERENA_BASE_URL, SERENA_CONTACT and
-  SERENA_TOKEN_DIR. Set for QA and prod; empty for dev. In production the
-  step stays off until PAHMA's token file is installed (see above).
+  SERENA_TOKEN_DIR. Set for QA and prod; empty for dev. PAHMA's token file
+  is installed in both, so the step runs nightly in both.
+- utilities/README.md: how to install the Serena token file.
 
 PAHMA
 - When an object's images are withheld, primaryimage_s is now the
@@ -39,17 +45,13 @@ PAHMA
   primary image will show the placeholder for these objects.
 
 BAMPFA
-- The BAM-view step (bampfa_collectionitems_vw.sh) is turned off: its query
-  hit the database's 60-minute timeout, mailed an empty extract each night
-  and delayed the rest of the run by an hour (issue #30).
 - Updated BAMPFA contacts (CSW-1031).
 - The BAM view (utils.bampfa_collectionitems_vw) is rewritten without the
-  old per-object functions; it runs in about 15 seconds instead of timing
-  out (CSW-1033). Changes in the extract: deleted media, relations, blobs
-  and artists are left out; image 1 is the most recently updated media
-  record numbered 1; artists whose stored name is out of date now show
-  their current name. The step stays off until Lyrasis applies the new
-  view in production (issue #30).
+  old per-object functions; it runs in well under a minute instead of
+  timing out in QA (CSW-1033, issue #30). Changes in the extract: deleted
+  media, relations, blobs and artists are left out; image 1 is the most
+  recently updated media record numbered 1; artists whose stored name is
+  out of date now show their current name.
 
 Botanical Garden
 - The county/state/country files for the public extract are read from the
